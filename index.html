@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de Implementación COBIT® 2019 | Information Technology Audit — UNJFSC</title>
+  <meta name="description" content="Guía de Implementación COBIT® 2019: implementación y optimización de una solución de gobierno de I&T. Grupo 06 — UNJFSC." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Ajustes tipográficos y utilidades limpias */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+    }
+
+    /* Compensación de scroll por Navbar Sticky */
+    section[id], div[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    /* Patrón sutil para el Hero académico */
+    .hero-pattern {
+      background-image: radial-gradient(rgba(99, 102, 241, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Estilo activo para enlaces de la Tabla de Contenidos */
+    .toc-link.active {
+      color: #4f46e5;
+      border-left-color: #4f46e5;
+      background-color: #eef2ff;
+      font-weight: 600;
+    }
+
+    /* Estilos de impresión limpios */
+    @media print {
+      #reading-progress-container,
+      #navbar,
+      #desktop-sidebar,
+      #back-to-top,
+      #toast-notification,
+      .no-print {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA DE PROGRESO DE LECTURA (FIXED TOP)                           -->
+  <!-- ===================================================================== -->
+  <div id="reading-progress-container" class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-200/80" aria-hidden="true">
+    <div id="reading-progress-bar" class="h-full w-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-500 transition-[width] duration-75 ease-out"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. NAVBAR STICKY CON LOGO CIRCULAR Y MENÚ HAMBURGUESA                 -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="sticky top-1 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Marca y Logo Circular Placeholder (Reemplazable por escudo UNJFSC) -->
+        <a href="#portada" class="flex items-center gap-3 group focus:outline-none">
+          <img
+            src="https://placehold.co/96x96/312e81/ffffff?text=COBIT"
+            onerror="this.src='https://placehold.co/96x96/4f46e5/ffffff?text=IT'"
+            alt="Logo COBIT 2019 - UNJFSC"
+            class="w-10 h-10 rounded-full object-cover ring-2 ring-indigo-200 group-hover:ring-indigo-500 transition"
+          />
+          <div class="leading-tight">
+            <span class="block text-sm font-bold text-slate-900 tracking-tight group-hover:text-indigo-700 transition">
+              COBIT® 2019
+            </span>
+            <span class="block text-[11px] font-medium text-slate-500 uppercase tracking-wider">
+              UNJFSC · Grupo 06
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegación Escritorio -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navegación principal">
+          <a href="#indice" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70 rounded-lg transition">Índice</a>
+          <a href="#introduccion" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70 rounded-lg transition">Introducción</a>
+          <a href="#egit" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70 rounded-lg transition">EGIT</a>
+          <a href="#primeros-pasos" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70 rounded-lg transition">Pasos y Desafíos</a>
+          <a href="#cambio" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70 rounded-lg transition">Cambio</a>
+          <a href="#ciclo-vida" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70 rounded-lg transition">7 Fases y RACI</a>
+          <a href="#conclusiones" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/70 rounded-lg transition">Conclusiones</a>
+        </nav>
+
+        <!-- Botón Hamburguesa (Móvil) -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200 bg-white">
+      <div class="px-4 pt-2 pb-4 space-y-1">
+        <a href="#portada" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">1. Portada</a>
+        <a href="#indice" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">2. Índice General</a>
+        <a href="#introduccion" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">3. Introducción a la Guía</a>
+        <a href="#egit" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">4. Posicionamiento del EGIT</a>
+        <a href="#primeros-pasos" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">5. Primeros Pasos y Desafíos</a>
+        <a href="#cambio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">6. Habilitación del Cambio</a>
+        <a href="#ciclo-vida" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">7. Ciclo de Vida (7 Fases) y RACI</a>
+        <a href="#conclusiones" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">8. Conclusiones</a>
+        <a href="#creditos-movil" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-indigo-700 bg-indigo-50/70">Equipo y Recursos</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. LAYOUT PRINCIPAL (2 COLUMNAS EN DESKTOP, 1 EN MÓVIL)               -->
+  <!-- ===================================================================== -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- ================================================================= -->
+      <!-- COLUMNA IZQUIERDA: CONTENIDO PRINCIPAL DEL BLOG (8 / 12)          -->
+      <!-- ================================================================= -->
+      <main class="lg:col-span-8 space-y-12">
+
+        <!-- =============================================================== -->
+        <!-- SECCIÓN 1: PORTADA / HERO SECTION                               -->
+        <!-- =============================================================== -->
+        <section id="portada" class="relative overflow-hidden rounded-2xl bg-slate-900 text-white shadow-lg border border-slate-800">
+          <div class="absolute inset-0 hero-pattern opacity-60 pointer-events-none"></div>
+          <div class="absolute -top-24 -right-24 w-72 h-72 bg-indigo-600/30 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative p-6 sm:p-10 lg:p-12">
+            <!-- Etiqueta del Curso -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold tracking-wider uppercase mb-5">
+              <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+              Information Technology Audit · ISACA COBIT® 2019
+            </div>
+
+            <!-- Título Principal -->
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-tight text-white mb-4">
+              Guía de Implementación COBIT® 2019
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">
+              Implementación y optimización de una solución de <strong class="text-white font-semibold">Gobierno Empresarial de Información y Tecnología (EGIT)</strong> mediante un ciclo de mejora continua de siete fases, gestión del programa y habilitación del cambio organizacional.
+            </p>
+
+            <!-- Datos Institucionales -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 sm:p-5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm mb-8 text-sm">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Institución</p>
+                  <p class="font-semibold text-white">Universidad Nacional José Faustino Sánchez Carrión</p>
+                  <p class="text-xs text-slate-300 mt-0.5">FIISI · Escuela Profesional de Ingeniería de Sistemas</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Cátedra y Sede</p>
+                  <p class="font-semibold text-white">Docente: Costilla Retuerto Fernando Sosimo</p>
+                  <p class="text-xs text-slate-300 mt-0.5">Grupo 06 · Huacho, Perú · 2026</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Indicadores Clave de COBIT 2019 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-xl bg-slate-800/80 border border-slate-700/80 p-3.5">
+                <p class="text-xl sm:text-2xl font-extrabold text-sky-400">7 Fases</p>
+                <p class="text-xs text-slate-300 mt-1">Hoja de ruta de mejora continua</p>
+              </div>
+              <div class="rounded-xl bg-slate-800/80 border border-slate-700/80 p-3.5">
+                <p class="text-xl sm:text-2xl font-extrabold text-indigo-400">3 Anillos</p>
+                <p class="text-xs text-slate-300 mt-1">Programa, Cambio y Mejora Continua</p>
+              </div>
+              <div class="rounded-xl bg-slate-800/80 border border-slate-700/80 p-3.5">
+                <p class="text-xl sm:text-2xl font-extrabold text-emerald-400">40 Obj.</p>
+                <p class="text-xs text-slate-300 mt-1">En 5 dominios del modelo central</p>
+              </div>
+              <div class="rounded-xl bg-slate-800/80 border border-slate-700/80 p-3.5">
+                <p class="text-xl sm:text-2xl font-extrabold text-amber-400">&le; 6 Meses</p>
+                <p class="text-xs text-slate-300 mt-1">Duración sugerida por iteración</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECCIÓN 2: ÍNDICE GENERAL                                       -->
+        <!-- =============================================================== -->
+        <section id="indice" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-sm font-bold">02</span>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Índice de Contenidos</h2>
+          </div>
+          <p class="text-slate-600 text-sm mb-6">
+            Estructura completa de los seis capítulos, el apéndice de matriz de decisiones y el caso ilustrativo de la <em>COBIT® 2019 Implementation Guide</em> (ISACA).
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <a href="#introduccion" class="group flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+              <div class="w-9 h-9 rounded-lg bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 flex items-center justify-center font-bold text-sm shrink-0 transition">03</div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-700">Cap. I · Introducción a la Guía</h3>
+                <p class="text-xs text-slate-500 mt-0.5">TI vs I&amp;T, 4 publicaciones COBIT 2019 y relación con la Guía de Diseño.</p>
+              </div>
+            </a>
+
+            <a href="#egit" class="group flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+              <div class="w-9 h-9 rounded-lg bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 flex items-center justify-center font-bold text-sm shrink-0 transition">04</div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-700">Cap. II · Posicionamiento del EGIT</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Resultados de valor, 9 principios, 7 componentes y 5 dominios.</p>
+              </div>
+            </a>
+
+            <a href="#primeros-pasos" class="group flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+              <div class="w-9 h-9 rounded-lg bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 flex items-center justify-center font-bold text-sm shrink-0 transition">05</div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-700">Cap. III y IV · Pasos, Puntos Débiles y Desafíos</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Entorno apropiado, 3 anillos, desencadenantes y factores de éxito.</p>
+              </div>
+            </a>
+
+            <a href="#cambio" class="group flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+              <div class="w-9 h-9 rounded-lg bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 flex items-center justify-center font-bold text-sm shrink-0 transition">06</div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-700">Cap. V · Habilitación del Cambio</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Dimensión humana y cultural en 7 fases para asegurar la adopción.</p>
+              </div>
+            </a>
+
+            <a href="#ciclo-vida" class="group flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+              <div class="w-9 h-9 rounded-lg bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 flex items-center justify-center font-bold text-sm shrink-0 transition">07</div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-700">Cap. VI y Apéndice A · Ciclo de Vida y RACI</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Explorador de las 7 fases, matriz RACI, matriz de decisiones y caso práctico.</p>
+              </div>
+            </a>
+
+            <a href="#conclusiones" class="group flex items-start gap-3.5 p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+              <div class="w-9 h-9 rounded-lg bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 flex items-center justify-center font-bold text-sm shrink-0 transition">08</div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-700">Conclusiones y Recomendaciones</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Síntesis ejecutiva y buenas prácticas para implementar el EGIT.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECCIÓN 3: INTRODUCCIÓN Y PANORAMA COBIT 2019 (CAPÍTULO I)      -->
+        <!-- =============================================================== -->
+        <section id="introduccion" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-sm font-bold">03</span>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Introducción a la Guía de Implementación</h2>
+          </div>
+
+          <div class="space-y-4 text-slate-600 leading-relaxed text-[15px]">
+            <p>
+              En la era de la transformación digital, los órganos de gobierno ya no pueden delegar ni evitar las decisiones relacionadas con la información y la tecnología. Sin embargo, muchas iniciativas de gobierno fracasan porque carecen de patrocinio ejecutivo, intentan abarcar demasiado a la vez, copian buenas prácticas sin adaptarlas o ignoran la resistencia al cambio.
+            </p>
+            <p>
+              La <strong class="text-slate-900">Guía de Implementación de COBIT® 2019</strong> responde a ese reto proponiendo un camino gradual, adaptable y repetible para pasar del diseño de un sistema de gobierno a su operación cotidiana. No es un método prescriptivo: recomienda partir de lo que la organización ya tiene y gestionar la iniciativa formalmente como un <strong class="text-indigo-700">programa de cambio organizacional</strong>.
+            </p>
+          </div>
+
+          <!-- Distinción TI vs I&T y Diseño vs Implementación -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                Distinción clave: TI vs. I&amp;T
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                <strong>TI</strong> designa únicamente al departamento responsable de la tecnología. En cambio, <strong>I&amp;T</strong> abarca <em>toda la información</em> que la empresa genera, procesa y utiliza, junto con la tecnología que la soporta de extremo a extremo en toda la organización.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-2">
+              <div class="flex items-center gap-2 text-indigo-950 font-bold text-sm">
+                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                Relación con la Guía de Diseño
+              </div>
+              <p class="text-xs text-indigo-900/85 leading-relaxed">
+                Ambas publicaciones se complementan directamente: la <strong>Guía de Diseño</strong> responde <em>qué</em> sistema de gobierno a la medida necesita la empresa (según factores de diseño), mientras que la <strong>Guía de Implementación</strong> responde <em>cómo</em> ponerlo en práctica y optimizarlo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Diagrama de Contexto EGIT (Figura 1 del PDF) -->
+          <div class="rounded-xl bg-slate-900 text-white p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-3 text-center">Contexto del Gobierno Empresarial de Información y Tecnología (EGIT)</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-center text-xs sm:text-sm">
+              <div class="px-4 py-2.5 rounded-xl bg-indigo-600/80 border border-indigo-400/40 font-bold">Gobierno Empresarial de I&amp;T (EGIT)</div>
+              <svg class="w-5 h-5 text-sky-400 rotate-90 sm:rotate-0 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              <div class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 font-semibold">Alineamiento Negocio / TI</div>
+              <svg class="w-5 h-5 text-emerald-400 rotate-90 sm:rotate-0 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              <div class="px-4 py-2.5 rounded-xl bg-emerald-600/80 border border-emerald-400/40 font-bold">Creación de Valor</div>
+            </div>
+          </div>
+
+          <!-- Tabla 1: Las 4 Publicaciones de COBIT 2019 -->
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Publicaciones Principales de la Familia COBIT® 2019
+            </h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-4 font-semibold w-2/5">Publicación</th>
+                    <th class="py-2.5 px-4 font-semibold">Aporte Principal</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-600">
+                  <tr class="hover:bg-slate-50/70"><td class="py-2.5 px-4 font-semibold text-slate-900">1. Marco: Introducción y Metodología</td><td class="py-2.5 px-4">Presenta los conceptos clave, principios y estructura general del marco.</td></tr>
+                  <tr class="hover:bg-slate-50/70"><td class="py-2.5 px-4 font-semibold text-slate-900">2. Marco: Objetivos de Gobierno y Gestión</td><td class="py-2.5 px-4">Describe detalladamente los 40 objetivos, sus procesos y demás componentes.</td></tr>
+                  <tr class="hover:bg-slate-50/70"><td class="py-2.5 px-4 font-semibold text-slate-900">3. Guía de Diseño</td><td class="py-2.5 px-4">Explica los factores de diseño y el flujo para construir un sistema de gobierno a la medida.</td></tr>
+                  <tr class="bg-indigo-50/40 hover:bg-indigo-50/70"><td class="py-2.5 px-4 font-bold text-indigo-800">4. Guía de Implementación (Tema actual)</td><td class="py-2.5 px-4 text-slate-800">Ofrece buenas prácticas para implementar y optimizar el sistema mediante un ciclo de mejora continua.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECCIÓN 4: POSICIONAMIENTO DEL EGIT (CAPÍTULO II)               -->
+        <!-- =============================================================== -->
+        <section id="egit" class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-sm font-bold">04</span>
+              <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Posicionamiento del Gobierno de I&amp;T (EGIT)</h2>
+            </div>
+            <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full self-start sm:self-auto">
+              3 Resultados · 9 Principios · 5 Dominios
+            </span>
+          </div>
+
+          <p class="text-slate-600 text-sm leading-relaxed">
+            La palabra gobierno proviene del griego <em>kubernáo</em> (dirigir o timonear). El EGIT, responsabilidad del directorio, evalúa necesidades, fija dirección mediante prioridades y monitorea el desempeño, sin reducirse únicamente a cumplimiento (GRC).
+          </p>
+
+          <!-- 3 Resultados Esperados del EGIT (Tabla 2 del PDF) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 hover:border-indigo-300 transition">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 mb-1.5">Realización de Beneficios</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Crear valor mediante I&amp;T, mantener el valor de las inversiones existentes y eliminar iniciativas o activos que no aportan lo suficiente.</p>
+            </article>
+
+            <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 hover:border-indigo-300 transition">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100 mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 mb-1.5">Optimización del Riesgo</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Tratar el riesgo de negocio asociado al uso de I&amp;T e integrarlo en la gestión de riesgos empresariales para preservar el valor.</p>
+            </article>
+
+            <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 hover:border-indigo-300 transition">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100 mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 mb-1.5">Optimización de Recursos</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Contar con capacidades, infraestructura, información y personas suficientes y adecuadas para ejecutar la estrategia.</p>
+            </article>
+          </div>
+
+          <!-- Principios de COBIT 2019 (Figura 2 del PDF) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 space-y-5">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-3">Principios del Sistema de Gobierno (6)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-indigo-900 text-white font-semibold">1. Proporcionar valor a las partes interesadas</div>
+                <div class="p-3 rounded-xl bg-indigo-800 text-white font-semibold">2. Enfoque holístico</div>
+                <div class="p-3 rounded-xl bg-indigo-700 text-white font-semibold">3. Sistema de gobierno dinámico</div>
+                <div class="p-3 rounded-xl bg-slate-800 text-white font-semibold">4. Gobierno distinto de la gestión</div>
+                <div class="p-3 rounded-xl bg-indigo-600 text-white font-semibold">5. Adaptado a las necesidades de la empresa</div>
+                <div class="p-3 rounded-xl bg-slate-900 text-white font-semibold">6. Sistema de gobierno de extremo a extremo</div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-base font-bold text-slate-900 mb-3">Principios del Marco de Gobierno (3)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-semibold">1. Basado en un modelo conceptual</div>
+                <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-semibold">2. Abierto y flexible</div>
+                <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-semibold">3. Alineado con los principales estándares</div>
+              </div>
+            </div>
+
+            <!-- 7 Componentes y 5 Dominios -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-slate-100">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900 mb-2">7 Componentes del Sistema de Gobierno</h4>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Procesos</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Estructuras organizativas</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Principios, políticas y procedimientos</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Información</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Cultura, ética y comportamiento</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Personas, habilidades y competencias</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Servicios, infraestructura y aplicaciones</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="text-sm font-bold text-slate-900 mb-2">5 Dominios del Modelo Central (40 Objetivos)</h4>
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                  <table class="w-full text-left text-xs border-collapse">
+                    <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                      <tr>
+                        <th class="py-2 px-3 font-semibold">Dominio</th>
+                        <th class="py-2 px-3 font-semibold">Propósito</th>
+                        <th class="py-2 px-3 font-semibold text-center">Obj.</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-600">
+                      <tr class="bg-indigo-50/40"><td class="py-1.5 px-3 font-bold text-indigo-800">EDM</td><td class="py-1.5 px-3">Evaluar, dirigir y monitorear (Gobierno)</td><td class="py-1.5 px-3 text-center font-bold">5</td></tr>
+                      <tr><td class="py-1.5 px-3 font-bold text-slate-800">APO</td><td class="py-1.5 px-3">Alinear, planificar y organizar</td><td class="py-1.5 px-3 text-center font-bold">14</td></tr>
+                      <tr><td class="py-1.5 px-3 font-bold text-slate-800">BAI</td><td class="py-1.5 px-3">Construir, adquirir e implementar</td><td class="py-1.5 px-3 text-center font-bold">11</td></tr>
+                      <tr><td class="py-1.5 px-3 font-bold text-slate-800">DSS</td><td class="py-1.5 px-3">Entregar, dar servicio y soporte</td><td class="py-1.5 px-3 text-center font-bold">6</td></tr>
+                      <tr><td class="py-1.5 px-3 font-bold text-slate-800">MEA</td><td class="py-1.5 px-3">Monitorear, evaluar y valorar</td><td class="py-1.5 px-3 text-center font-bold">4</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-2">Destacan <strong>EDM01</strong> (marco de gobierno) y <strong>APO01</strong> (marco de gestión de I&amp;T).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECCIÓN 5: PRIMEROS PASOS, PUNTOS DÉBILES Y DESAFÍOS (CAP III-IV)-->
+        <!-- =============================================================== -->
+        <section id="primeros-pasos" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-sm font-bold">05</span>
+              <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Primeros Pasos, Puntos Débiles y Desafíos</h2>
+            </div>
+            <span class="text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-3 py-1 rounded-full self-start sm:self-auto">
+              Capítulos III y IV
+            </span>
+          </div>
+
+          <p class="text-slate-600 text-sm leading-relaxed">
+            El punto de partida combina tres elementos: <strong>crear un entorno apropiado</strong> (como un Consejo de Gobierno de I&amp;T presidido por un ejecutivo de negocio), adoptar un <strong>ciclo de mejora continua de tres anillos</strong> y vincular la iniciativa a <strong>puntos débiles y eventos desencadenantes</strong> concretos.
+          </p>
+
+          <!-- Diagrama SVG Inline: Los 3 Anillos del Ciclo de Vida (Figura 3) -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 sm:p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 text-center">Componentes Integrados del Ciclo de Vida de Implementación</p>
+            <svg viewBox="0 0 740 165" class="w-full h-auto" role="img" aria-label="Componentes del ciclo de vida de implementación COBIT 2019">
+              <rect x="10" y="8" width="720" height="32" rx="8" fill="#ffffff" stroke="#312e81" stroke-width="2" />
+              <text x="370" y="29" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">BASE: Creación del Entorno Apropiado (Consejo de Gobierno de I&amp;T y Patrocinio)</text>
+
+              <rect x="35" y="48" width="670" height="32" rx="8" fill="#1e1b4b" />
+              <text x="370" y="69" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">Anillo Exterior · GESTIÓN DEL PROGRAMA (BAI01 / BAI11: alcance, hitos, beneficios)</text>
+
+              <rect x="70" y="88" width="600" height="32" rx="8" fill="#4f46e5" />
+              <text x="370" y="109" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">Anillo Intermedio · HABILITACIÓN DEL CAMBIO (cultura, comunicación, adopción)</text>
+
+              <rect x="105" y="128" width="530" height="30" rx="8" fill="#0284c7" />
+              <text x="370" y="148" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Anillo Interior · CICLO DE MEJORA CONTINUA DEL EGIT (7 fases iterativas)</text>
+            </svg>
+          </div>
+
+          <!-- Puntos Débiles Típicos (Tabla 5 del PDF) -->
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 mb-3">Puntos Débiles Típicos que Activan la Mejora del EGIT</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+                <p class="font-bold text-slate-900 mb-1">Valor y Negocio</p>
+                <p class="text-slate-600">Frustración entre áreas, iniciativas fallidas, percepción de bajo aporte y poca participación ejecutiva.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+                <p class="font-bold text-slate-900 mb-1">Proyectos y Costos</p>
+                <p class="text-slate-600">Retrasos, sobrecostos, gasto oculto, duplicidades y costo excesivo de TI.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+                <p class="font-bold text-slate-900 mb-1">Riesgo y Cumplimiento</p>
+                <p class="text-slate-600">Incidentes de seguridad, pérdida de datos, incumplimientos regulatorios y hallazgos reiterados.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+                <p class="font-bold text-slate-900 mb-1">Servicios y Proveedores</p>
+                <p class="text-slate-600">SLA incumplidos por terceros y esfuerzos de aseguramiento múltiples y complejos.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+                <p class="font-bold text-slate-900 mb-1">Capacidades y Arquitectura</p>
+                <p class="text-slate-600">Personal agotado, sistemas heredados rígidos y problemas de calidad de datos.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+                <p class="font-bold text-slate-900 mb-1">TI en la Sombra</p>
+                <p class="text-slate-600">Áreas de negocio implementando soluciones y compras tecnológicas sin participación de TI.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desafíos y Factores de Éxito Interactivos (Capítulo IV) -->
+          <div class="space-y-3 pt-2 border-t border-slate-100">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">Desafíos Comunes y Factores de Éxito por Fase</h3>
+              <span class="text-[11px] text-slate-500">Filtra por etapa del ciclo de vida</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 no-print" role="group" aria-label="Filtrar desafíos por fase">
+              <button type="button" data-filter="all" class="challenge-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Todas</button>
+              <button type="button" data-filter="f1" class="challenge-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Fase 1</button>
+              <button type="button" data-filter="f23" class="challenge-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Fases 2–3</button>
+              <button type="button" data-filter="f4" class="challenge-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Fase 4</button>
+              <button type="button" data-filter="f5" class="challenge-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Fase 5</button>
+              <button type="button" data-filter="f67" class="challenge-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Fases 6–7</button>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead class="bg-slate-900 text-white">
+                  <tr>
+                    <th class="py-2.5 px-3.5 font-semibold w-24">Etapa</th>
+                    <th class="py-2.5 px-3.5 font-semibold w-1/4">Desafío Típico</th>
+                    <th class="py-2.5 px-3.5 font-semibold w-1/3">Causa Probable</th>
+                    <th class="py-2.5 px-3.5 font-semibold">Factor de Éxito</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-600">
+                  <tr class="challenge-row hover:bg-slate-50" data-stage="f1">
+                    <td class="py-2.5 px-3.5 font-bold text-indigo-700">Fase 1</td>
+                    <td class="py-2.5 px-3.5 font-semibold text-slate-900">Falta de apoyo de la alta dirección</td>
+                    <td class="py-2.5 px-3.5">No hay patrocinador; se cree que el EGIT es asunto exclusivo de TI.</td>
+                    <td class="py-2.5 px-3.5">Designar un patrocinador creíble y expresar beneficios en términos de negocio.</td>
+                  </tr>
+                  <tr class="challenge-row hover:bg-slate-50" data-stage="f1">
+                    <td class="py-2.5 px-3.5 font-bold text-indigo-700">Fase 1</td>
+                    <td class="py-2.5 px-3.5 font-semibold text-slate-900">Poca participación del negocio</td>
+                    <td class="py-2.5 px-3.5">No es indicador de desempeño; barreras entre áreas.</td>
+                    <td class="py-2.5 px-3.5">Definir roles claros, crear foros de participación y ejecutar pilotos.</td>
+                  </tr>
+                  <tr class="challenge-row hover:bg-slate-50" data-stage="f23">
+                    <td class="py-2.5 px-3.5 font-bold text-sky-700">Fases 2–3</td>
+                    <td class="py-2.5 px-3.5 font-semibold text-slate-900">El costo parece superar al beneficio</td>
+                    <td class="py-2.5 px-3.5">Enfoque exclusivo en controles complejos y caros.</td>
+                    <td class="py-2.5 px-3.5">Buscar eficiencias y priorizar mejoras por beneficio y facilidad.</td>
+                  </tr>
+                  <tr class="challenge-row hover:bg-slate-50" data-stage="f23">
+                    <td class="py-2.5 px-3.5 font-bold text-sky-700">Fases 2–3</td>
+                    <td class="py-2.5 px-3.5 font-semibold text-slate-900">Falta de confianza entre TI y negocio</td>
+                    <td class="py-2.5 px-3.5">Antecedentes de mal desempeño y roles confusos.</td>
+                    <td class="py-2.5 px-3.5">Transparencia, métricas claras, roles formales y publicación de logros.</td>
+                  </tr>
+                  <tr class="challenge-row hover:bg-slate-50" data-stage="f4">
+                    <td class="py-2.5 px-3.5 font-bold text-emerald-700">Fase 4</td>
+                    <td class="py-2.5 px-3.5 font-semibold text-slate-900">Complejidad y resistencia al cambio</td>
+                    <td class="py-2.5 px-3.5">Querer implementar todo a la vez; temor a mayor carga laboral.</td>
+                    <td class="py-2.5 px-3.5">Dividir en proyectos pequeños, priorizar logros rápidos y usar agentes de cambio.</td>
+                  </tr>
+                  <tr class="challenge-row hover:bg-slate-50" data-stage="f4">
+                    <td class="py-2.5 px-3.5 font-bold text-emerald-700">Fase 4</td>
+                    <td class="py-2.5 px-3.5 font-semibold text-slate-900">Integrar proveedores externos</td>
+                    <td class="py-2.5 px-3.5">Contratos limitados y responsabilidades ambiguas.</td>
+                    <td class="py-2.5 px-3.5">Definir responsabilidades formales e incluir el derecho de auditoría.</td>
+                  </tr>
+                  <tr class="challenge-row hover:bg-slate-50" data-stage="f5">
+                    <td class="py-2.5 px-3.5 font-bold text-amber-700">Fase 5</td>
+                    <td class="py-2.5 px-3.5 font-semibold text-slate-900">Operar «apagando incendios»</td>
+                    <td class="py-2.5 px-3.5">Procesos débiles y exceso de soluciones temporales.</td>
+                    <td class="py-2.5 px-3.5">Atacar causas raíz y aplicar el principio 80/20 (20% esfuerzo que da 80% beneficio).</td>
+                  </tr>
+                  <tr class="challenge-row hover:bg-slate-50" data-stage="f67">
+                    <td class="py-2.5 px-3.5 font-bold text-rose-700">Fases 6–7</td>
+                    <td class="py-2.5 px-3.5 font-semibold text-slate-900">Pérdida de impulso y no adopción</td>
+                    <td class="py-2.5 px-3.5">Soluciones sin dueño y ausencia de seguimiento gerencial.</td>
+                    <td class="py-2.5 px-3.5">Medir y comunicar resultados, mantener comités activos e iniciar nuevos ciclos.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECCIÓN 6: HABILITACIÓN DEL CAMBIO (CAPÍTULO V)                 -->
+        <!-- =============================================================== -->
+        <section id="cambio" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-sm font-bold">06</span>
+              <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Habilitación del Cambio Organizacional</h2>
+            </div>
+            <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full self-start sm:self-auto">
+              7 Fases Humanas y Culturales
+            </span>
+          </div>
+
+          <p class="text-slate-600 text-sm leading-relaxed">
+            La habilitación del cambio prepara a las personas y a la cultura para transitar hacia la situación deseada. Es el componente que distingue una <strong>mejora adoptada</strong> de un <strong>documento archivado</strong>. Acompaña en paralelo las siete fases de la hoja de ruta:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">1</span>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Establecer el deseo de cambiar</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Crear sentido de urgencia a partir de puntos débiles y patrocinio visible del directorio.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">2</span>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Formar un equipo eficaz</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Reunir perfiles de negocio y TI con conocimiento, credibilidad y autoridad.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">3</span>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Comunicar la visión deseada</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Traducir el estado futuro y sus beneficios al lenguaje propio de cada audiencia.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">4</span>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Facultar actores y logros rápidos</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Dar autoridad, recursos y lograr victorias tempranas visibles que reduzcan el escepticismo.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-bold text-xs flex items-center justify-center shrink-0">5</span>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Habilitar la operación y el uso</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Acompañar la puesta en práctica con capacitación, soporte e indicadores de adopción.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-bold text-xs flex items-center justify-center shrink-0">6</span>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Incorporar nuevos enfoques</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Arraigar prácticas en cultura, descripciones de puesto, incentivos y procedimientos.</p>
+              </div>
+            </div>
+            <div class="sm:col-span-2 p-4 rounded-xl border border-indigo-200 bg-indigo-50/50 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-indigo-900 text-white font-bold text-xs flex items-center justify-center shrink-0">7</span>
+              <div>
+                <h3 class="text-sm font-bold text-indigo-950">Sostener el cambio</h3>
+                <p class="text-xs text-indigo-900/85 mt-0.5">Reforzar comportamientos mediante compromiso directivo permanente, monitoreo, reconocimiento y lecciones aprendidas para el siguiente ciclo.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECCIÓN 7: CICLO DE VIDA (7 FASES), RACI Y CASO (CAP VI + AP A) -->
+        <!-- =============================================================== -->
+        <section id="ciclo-vida" class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-sm font-bold">07</span>
+              <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Ciclo de Vida de Implementación, RACI y Caso</h2>
+            </div>
+            <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full self-start sm:self-auto">
+              Capítulo VI y Apéndice A
+            </span>
+          </div>
+
+          <!-- VISTA 7.1: Explorador Interactivo de las 7 Fases -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Vista 7.1 · Explorador Interactivo</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-0.5">Las 7 Fases del Ciclo de Vida COBIT® 2019</h3>
+              <p class="text-sm text-slate-600 mt-1">Selecciona cada fase para inspeccionar su objetivo, tareas de los tres anillos (MC, HC, GP), entradas y salidas.</p>
+            </div>
+
+            <!-- Botones de las 7 Fases -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 no-print" role="tablist" aria-label="Fases de implementación">
+              <button type="button" data-phase="1" class="phase-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer">Fase 1</button>
+              <button type="button" data-phase="2" class="phase-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Fase 2</button>
+              <button type="button" data-phase="3" class="phase-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Fase 3</button>
+              <button type="button" data-phase="4" class="phase-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Fase 4</button>
+              <button type="button" data-phase="5" class="phase-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Fase 5</button>
+              <button type="button" data-phase="6" class="phase-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Fase 6</button>
+              <button type="button" data-phase="7" class="phase-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Fase 7</button>
+            </div>
+
+            <!-- Panel Dinámico de la Fase Seleccionada -->
+            <div id="phase-panel" class="rounded-xl border border-indigo-200 bg-slate-50/70 p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <div>
+                  <span id="phase-tag" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Fase 1 de 7</span>
+                  <h4 id="phase-title" class="text-lg font-extrabold text-slate-900">¿Cuáles son los motivos?</h4>
+                </div>
+              </div>
+              <p id="phase-objective" class="text-sm text-slate-700">
+                <strong>Objetivo:</strong> Comprender el contexto y los desencadenantes, y obtener el compromiso de la dirección para actuar.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <span class="inline-block px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold mb-1.5">Mejora Continua (MC)</span>
+                  <p id="phase-mc" class="text-slate-600 leading-relaxed">Reconocer la necesidad de actuar; identificar puntos débiles y definir el contexto de la iniciativa.</p>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold mb-1.5">Habilitación del Cambio (HC)</span>
+                  <p id="phase-hc" class="text-slate-600 leading-relaxed">Establecer el deseo de cambiar y generar sentido de urgencia entre los líderes.</p>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <span class="inline-block px-2 py-0.5 rounded bg-slate-800 text-white font-bold mb-1.5">Gestión del Programa (GP)</span>
+                  <p id="phase-gp" class="text-slate-600 leading-relaxed">Iniciar el programa, asignar un patrocinador y elaborar el esquema del caso de negocio.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                <div class="bg-white/90 p-3 rounded-lg border border-slate-200">
+                  <strong class="text-slate-900 block mb-0.5">Entradas clave:</strong>
+                  <span id="phase-inputs" class="text-slate-600">Estrategia y planes de negocio y de TI, informes de auditoría, incidentes y regulaciones.</span>
+                </div>
+                <div class="bg-indigo-50/70 p-3 rounded-lg border border-indigo-200">
+                  <strong class="text-indigo-950 block mb-0.5">Salidas esperadas:</strong>
+                  <span id="phase-outputs" class="text-indigo-900/90">Mandato del programa, roles iniciales y caso de negocio preliminar.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VISTA 7.2: Matriz RACI y Matriz de Decisiones (Pestañas) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Vista 7.2 · Claridad de Responsabilidades</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-0.5">Matriz RACI del Ciclo de Vida y Matriz de Decisiones</h3>
+              </div>
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start no-print">
+                <button type="button" data-matrix="raci" class="matrix-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition cursor-pointer">Matriz RACI (7 Fases)</button>
+                <button type="button" data-matrix="decision" class="matrix-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">Apéndice A · Decisiones</button>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-500">
+              Leyenda: <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span> Responsable (ejecuta) ·
+              <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span> Aprobador (rinde cuentas) ·
+              <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span> Consultado ·
+              <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">I</span> Informado.
+            </p>
+
+            <!-- Tabla RACI (Tabla 18 del PDF) -->
+            <div id="matrix-raci" class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-slate-900 text-white">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold">Actividad Clave</th>
+                    <th class="py-2.5 px-2.5 text-center font-semibold">DIR</th>
+                    <th class="py-2.5 px-2.5 text-center font-semibold">CGIT</th>
+                    <th class="py-2.5 px-2.5 text-center font-semibold">CIO</th>
+                    <th class="py-2.5 px-2.5 text-center font-semibold">NEG</th>
+                    <th class="py-2.5 px-2.5 text-center font-semibold">EQP</th>
+                    <th class="py-2.5 px-2.5 text-center font-semibold">AUD</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-center">
+                  <tr class="hover:bg-slate-50"><td class="py-2.5 px-3 text-left font-semibold text-slate-900">1. Reconocer la necesidad</td><td><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td><td><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">I</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2.5 px-3 text-left font-semibold text-slate-900">2. Evaluar el estado actual</td><td><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">I</span></td><td><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2.5 px-3 text-left font-semibold text-slate-900">3. Definir el estado meta</td><td><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">I</span></td><td><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2.5 px-3 text-left font-semibold text-slate-900">4. Planificar proyectos</td><td><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">I</span></td><td><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2.5 px-3 text-left font-semibold text-slate-900">5. Implementar mejoras</td><td><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">I</span></td><td><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">I</span></td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2.5 px-3 text-left font-semibold text-slate-900">6. Verificar beneficios</td><td><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">I</span></td><td><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2.5 px-3 text-left font-semibold text-slate-900">7. Revisar y sostener</td><td><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">R</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td><td><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">C</span></td></tr>
+                </tbody>
+              </table>
+              <p class="text-[11px] text-slate-500 p-2.5 bg-slate-50 border-t border-slate-200">
+                Siglas: <strong>DIR</strong> Directorio · <strong>CGIT</strong> Consejo de Gobierno de I&amp;T · <strong>CIO</strong> Gerencia de TI · <strong>NEG</strong> Negocio · <strong>EQP</strong> Equipo de Implementación · <strong>AUD</strong> Auditoría.
+              </p>
+            </div>
+
+            <!-- Tabla Matriz de Decisiones (Apéndice A - Tabla 20) -->
+            <div id="matrix-decision" class="hidden overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-indigo-950 text-white">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold">Tema de Decisión</th>
+                    <th class="py-2.5 px-3 font-semibold">Alcance</th>
+                    <th class="py-2.5 px-2 text-center font-semibold">CGIT</th>
+                    <th class="py-2.5 px-2 text-center font-semibold">CE</th>
+                    <th class="py-2.5 px-2 text-center font-semibold">CRE</th>
+                    <th class="py-2.5 px-2 text-center font-semibold">CIO</th>
+                    <th class="py-2.5 px-2 text-center font-semibold">DPN</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-center">
+                  <tr class="hover:bg-slate-50"><td class="py-2 px-3 text-left font-semibold text-slate-900">Gobierno</td><td class="py-2 px-3 text-left text-slate-600">Integrar el gobierno de I&amp;T con el gobierno empresarial.</td><td><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A/R</span></td><td>C</td><td>C</td><td>R</td><td>I</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2 px-3 text-left font-semibold text-slate-900">Dirección de I&amp;T</td><td class="py-2 px-3 text-left text-slate-600">Definir principios, estrategia y prioridades.</td><td><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td>C</td><td>C</td><td>R</td><td>C</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2 px-3 text-left font-semibold text-slate-900">Marco de procesos</td><td class="py-2 px-3 text-left text-slate-600">Establecer estructuras, procesos, dueños y roles.</td><td><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td>I</td><td>C</td><td>R</td><td>C</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2 px-3 text-left font-semibold text-slate-900">Arq. de información</td><td class="py-2 px-3 text-left text-slate-600">Modelo de datos, clasificación y propiedad.</td><td>I</td><td>I</td><td>C</td><td><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A/R</span></td><td>R</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2 px-3 text-left font-semibold text-slate-900">Inversión y cartera</td><td class="py-2 px-3 text-left text-slate-600">Criterios, presupuesto y medición de valor.</td><td>R</td><td><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td>C</td><td>R</td><td>C</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2 px-3 text-left font-semibold text-slate-900">Riesgo de I&amp;T</td><td class="py-2 px-3 text-left text-slate-600">Apetito, evaluación y respuesta.</td><td>C</td><td>I</td><td><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td>R</td><td>R</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2 px-3 text-left font-semibold text-slate-900">Niveles de servicio</td><td class="py-2 px-3 text-left text-slate-600">Acordar, monitorear y evaluar servicios.</td><td>I</td><td>I</td><td>I</td><td><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A/R</span></td><td>R</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="py-2 px-3 text-left font-semibold text-slate-900">Seguridad y cumplim.</td><td class="py-2 px-3 text-left text-slate-600">Políticas de seguridad, privacidad y regulación.</td><td>C</td><td>I</td><td><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">A</span></td><td>R</td><td>R</td></tr>
+                </tbody>
+              </table>
+              <p class="text-[11px] text-slate-500 p-2.5 bg-slate-50 border-t border-slate-200">
+                Siglas: <strong>CGIT</strong> Consejo de Gobierno de I&amp;T · <strong>CE</strong> Comité Ejecutivo · <strong>CRE</strong> Comité de Riesgos Empresariales · <strong>DPN</strong> Dueños de Procesos de Negocio.
+              </p>
+            </div>
+          </div>
+
+          <!-- VISTA 7.3: Aplicación Ilustrativa en Organización Hipotética -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Vista 7.3 · Aplicación Práctica</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-0.5">Caso Ilustrativo: Implementación en una Universidad Hipotética</h3>
+              <p class="text-sm text-slate-600 mt-1">
+                Escenario didáctico de una institución universitaria que enfrenta <strong>caídas del sistema de matrícula</strong>, <strong>registros duplicados</strong> y <strong>compras de software sin coordinación con TI</strong>.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-indigo-700 mb-1">1. Motivos</p>
+                <p class="text-slate-600">El rectorado reconoce los problemas y designa como patrocinador a un vicerrector.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-indigo-700 mb-1">2. Situación actual</p>
+                <p class="text-slate-600">Se evalúan <strong>BAI06, DSS04, APO14 y APO05</strong>; se detecta ausencia de control de cambios y dueños de datos.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-indigo-700 mb-1">3. Estado meta</p>
+                <p class="text-slate-600">Se fijan niveles de capacidad objetivo acordes al riesgo operativo y académico.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-indigo-700 mb-1">4. Plan</p>
+                <p class="text-slate-600">Cartera de proyectos: control de cambios, pruebas de recuperación y gobierno de datos.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                <p class="font-bold text-indigo-800 mb-1">5. Implementación</p>
+                <p class="text-indigo-950/85"><strong>Logro rápido:</strong> comité de cambios y calendario de congelamiento durante matrícula.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-indigo-700 mb-1">6. Verificación</p>
+                <p class="text-slate-600">Se miden incidentes, cambios fallidos y registros duplicados frente a la línea base.</p>
+              </div>
+              <div class="sm:col-span-2 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <p class="font-bold text-emerald-800 mb-1">7. Sostenimiento</p>
+                <p class="text-emerald-950/85">Reporte trimestral de indicadores al rectorado y priorización del siguiente ciclo de mejora.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECCIÓN 8: CONCLUSIONES Y RECOMENDACIONES                       -->
+        <!-- =============================================================== -->
+        <section id="conclusiones" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-sm font-bold">08</span>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Conclusiones y Recomendaciones</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-3">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-700">5 Conclusiones Clave</h3>
+              <ul class="space-y-2.5 text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>La Guía de Implementación complementa a la Guía de Diseño: convierte el diseño del sistema de gobierno en práctica cotidiana y mejora continua.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>El EGIT busca <strong>realizar beneficios, optimizar riesgos y optimizar recursos</strong>; no puede recaer únicamente en el área de TI.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>El ciclo de siete fases (gestión del programa, habilitación del cambio y mejora continua) permite avanzar de forma gradual, medible y repetible.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Los principales obstáculos son organizacionales: falta de patrocinio, alcance excesivo, resistencia al cambio y soluciones sin dueño.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Las matrices RACI y de decisiones hacen explícito quién decide, ejecuta, consulta e informa, reduciendo vacíos de responsabilidad.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="space-y-3 bg-slate-50 p-5 rounded-xl border border-slate-200">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800">6 Recomendaciones Prácticas</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-start gap-2"><span class="font-bold text-indigo-600">1.</span>Obtener un mandato formal y un patrocinador ejecutivo antes de evaluar procesos.</li>
+                <li class="flex items-start gap-2"><span class="font-bold text-indigo-600">2.</span>Partir de puntos débiles y desencadenantes reales, con indicadores comprensibles para el negocio.</li>
+                <li class="flex items-start gap-2"><span class="font-bold text-indigo-600">3.</span>Limitar cada iteración a un máximo de <strong>6 meses</strong> y priorizar logros rápidos.</li>
+                <li class="flex items-start gap-2"><span class="font-bold text-indigo-600">4.</span>Adaptar COBIT mediante factores de diseño y aprovechar prácticas que ya funcionan.</li>
+                <li class="flex items-start gap-2"><span class="font-bold text-indigo-600">5.</span>Planificar la habilitación del cambio desde la Fase 1 y asignar dueños a cada mejora.</li>
+                <li class="flex items-start gap-2"><span class="font-bold text-indigo-600">6.</span>Revisar periódicamente la matriz de decisiones ante cambios estratégicos o regulatorios.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECCIÓN CRÉDITOS Y RECURSOS MÓVIL (SOLO VISIBLE EN < LG)        -->
+        <!-- =============================================================== -->
+        <section id="creditos-movil" class="lg:hidden space-y-5">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-4">
+              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              Autores — Grupo 06 (5 Integrantes)
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">GA</span><span>ALVARADO POZO, GENESIS</span></li>
+              <li class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center shrink-0">BC</span><span>CARLOS SUSANIBAR, BRAYAN</span></li>
+              <li class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0">LC</span><span>CHANGANA SOSA, LIZBET</span></li>
+              <li class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0">AD</span><span>DIAZ HUACHO, ANGIE</span></li>
+              <li class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center shrink-0">CT</span><span>TAHUA CASTILLO, CRISTHIAN</span></li>
+            </ul>
+            <p class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <strong>Docente:</strong> Costilla Retuerto Fernando Sosimo · UNJFSC
+            </p>
+          </div>
+
+          <div class="bg-indigo-900 text-white rounded-2xl p-6 shadow-sm space-y-3">
+            <h3 class="text-base font-bold flex items-center gap-2">
+              <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Material de Estudio
+            </h3>
+            <p class="text-xs text-indigo-200 leading-relaxed">Descarga el resumen estructurado de la Guía de Implementación COBIT® 2019 o imprime esta página en PDF.</p>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button type="button" class="btn-download-guide flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-indigo-900 font-semibold text-xs hover:bg-indigo-50 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Descargar Guía (.TXT)
+              </button>
+              <button type="button" class="btn-print-page flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-700 text-white font-semibold text-xs hover:bg-indigo-600 transition border border-indigo-500/50">
+                Imprimir / PDF
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ================================================================= -->
+      <!-- COLUMNA DERECHA: SIDEBAR FIJO / STICKY (SOLO DESKTOP: 4 / 12)     -->
+      <!-- ================================================================= -->
+      <aside id="desktop-sidebar" class="hidden lg:block lg:col-span-4">
+        <div class="sticky top-24 space-y-6">
+
+          <!-- 1. Tabla de Contenidos Sticky -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14"/></svg>
+              En esta página
+            </h2>
+            <nav id="toc-nav" class="space-y-1 text-sm" aria-label="Tabla de contenidos">
+              <a href="#portada" class="toc-link block pl-3 py-1.5 border-l-2 border-transparent text-slate-600 hover:text-indigo-700 hover:border-indigo-300 rounded-r-lg transition">1. Portada y Resumen</a>
+              <a href="#indice" class="toc-link block pl-3 py-1.5 border-l-2 border-transparent text-slate-600 hover:text-indigo-700 hover:border-indigo-300 rounded-r-lg transition">2. Índice General</a>
+              <a href="#introduccion" class="toc-link block pl-3 py-1.5 border-l-2 border-transparent text-slate-600 hover:text-indigo-700 hover:border-indigo-300 rounded-r-lg transition">3. Introducción COBIT 2019</a>
+              <a href="#egit" class="toc-link block pl-3 py-1.5 border-l-2 border-transparent text-slate-600 hover:text-indigo-700 hover:border-indigo-300 rounded-r-lg transition">4. Posicionamiento del EGIT</a>
+              <a href="#primeros-pasos" class="toc-link block pl-3 py-1.5 border-l-2 border-transparent text-slate-600 hover:text-indigo-700 hover:border-indigo-300 rounded-r-lg transition">5. Pasos, Puntos Débiles y Desafíos</a>
+              <a href="#cambio" class="toc-link block pl-3 py-1.5 border-l-2 border-transparent text-slate-600 hover:text-indigo-700 hover:border-indigo-300 rounded-r-lg transition">6. Habilitación del Cambio</a>
+              <a href="#ciclo-vida" class="toc-link block pl-3 py-1.5 border-l-2 border-transparent text-slate-600 hover:text-indigo-700 hover:border-indigo-300 rounded-r-lg transition">7. Ciclo de Vida (7 Fases) y RACI</a>
+              <a href="#conclusiones" class="toc-link block pl-3 py-1.5 border-l-2 border-transparent text-slate-600 hover:text-indigo-700 hover:border-indigo-300 rounded-r-lg transition">8. Conclusiones</a>
+            </nav>
+          </div>
+
+          <!-- 2. Tarjeta de Autores (5 Integrantes) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                Autores · Grupo 06
+              </h2>
+              <span class="text-[11px] font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">5 Integrantes</span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs font-medium text-slate-700">
+              <li class="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-slate-50 transition">
+                <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 font-bold text-[11px] flex items-center justify-center shrink-0">GA</span>
+                <span>ALVARADO POZO, GENESIS</span>
+              </li>
+              <li class="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-slate-50 transition">
+                <span class="w-7 h-7 rounded-full bg-sky-100 text-sky-700 font-bold text-[11px] flex items-center justify-center shrink-0">BC</span>
+                <span>CARLOS SUSANIBAR, BRAYAN</span>
+              </li>
+              <li class="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-slate-50 transition">
+                <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px] flex items-center justify-center shrink-0">LC</span>
+                <span>CHANGANA SOSA, LIZBET</span>
+              </li>
+              <li class="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-slate-50 transition">
+                <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 font-bold text-[11px] flex items-center justify-center shrink-0">AD</span>
+                <span>DIAZ HUACHO, ANGIE</span>
+              </li>
+              <li class="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-slate-50 transition">
+                <span class="w-7 h-7 rounded-full bg-rose-100 text-rose-700 font-bold text-[11px] flex items-center justify-center shrink-0">CT</span>
+                <span>TAHUA CASTILLO, CRISTHIAN</span>
+              </li>
+            </ul>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+              <span class="font-semibold text-slate-700">Docente:</span> Costilla Retuerto Fernando Sosimo<br />
+              <span class="font-semibold text-slate-700">Escuela:</span> Ing. de Sistemas — UNJFSC
+            </div>
+          </div>
+
+          <!-- 3. Caja de Recursos -->
+          <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 text-white p-5 shadow-md border border-indigo-800/60 space-y-3.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-sky-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-white">Recursos del Curso</h2>
+                <p class="text-[11px] text-indigo-200">Guía COBIT® 2019 · Grupo 06</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Descarga la síntesis académica de la Guía de Implementación COBIT® 2019 o imprime esta vista en PDF.
+            </p>
+            <div class="space-y-2 pt-1">
+              <button type="button" class="btn-download-guide w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-xs transition shadow-sm cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Descargar Resumen de Estudio
+              </button>
+              <button type="button" class="btn-print-page w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-indigo-100 font-medium text-xs transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Imprimir / Guardar como PDF
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. FOOTER ACADÉMICO CON CRÉDITOS Y ENLACES LEGALES                    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+        <div class="space-y-2">
+          <p class="text-sm font-bold text-white">Guía de Implementación COBIT® 2019</p>
+          <p class="text-xs leading-relaxed">
+            Recurso educativo universitario elaborado para la asignatura <strong>Information Technology Audit</strong>. Escuela Profesional de Ingeniería de Sistemas — UNJFSC, Huacho, Perú.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Referencias Bibliográficas</p>
+          <ul class="text-xs space-y-1">
+            <li>ISACA (2018b). <em>COBIT 2019 Implementation Guide</em>.</li>
+            <li>ISACA (2018c). <em>COBIT 2019 Design Guide</em>.</li>
+            <li>ISACA (2018a, 2018d). <em>COBIT 2019 Framework</em>.</li>
+            <li>De Haes &amp; Van Grembergen (2015). <em>EGIT</em>, Springer.</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Aviso Académico y Legal</p>
+          <p class="text-xs leading-relaxed">
+            Material desarrollado exclusivamente con fines académicos y de estudio universitario. COBIT® es una marca registrada de ISACA.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <p>&copy; 2026 Grupo 06 · UNJFSC — Information Technology Audit. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-4">
+          <a href="#portada" class="hover:text-white transition">Inicio</a>
+          <a href="#egit" class="hover:text-white transition">EGIT</a>
+          <a href="#ciclo-vida" class="hover:text-white transition">7 Fases y RACI</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Volver Arriba -->
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="Volver arriba"
+    class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-indigo-600 text-white shadow-lg hover:bg-indigo-700 opacity-0 pointer-events-none transition-all duration-200 cursor-pointer"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Notificación Toast (sin alert/confirm) -->
+  <div
+    id="toast-notification"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Recurso descargado correctamente.</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. JAVASCRIPT PURO (VANILLA)                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 1. BARRA DE PROGRESO DE LECTURA Y BOTÓN VOLVER ARRIBA
+       * ------------------------------------------------------------------- */
+      const progressBar = document.getElementById('reading-progress-bar');
+      const backToTopBtn = document.getElementById('back-to-top');
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+
+        if (progressBar) {
+          progressBar.style.width = progress.toFixed(2) + '%';
+        }
+
+        if (backToTopBtn) {
+          if (scrollTop > 420) {
+            backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            backToTopBtn.classList.add('opacity-100');
+          } else {
+            backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            backToTopBtn.classList.remove('opacity-100');
+          }
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. MENÚ HAMBURGUESA MÓVIL
+       * ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose === true ? false : isCurrentlyHidden;
+
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+        if (iconOpen && iconClose) {
+          iconOpen.classList.toggle('hidden', shouldOpen);
+          iconClose.classList.toggle('hidden', !shouldOpen);
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          toggleMobileMenu();
+        });
+      }
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggleMobileMenu(true);
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 3. SCROLL SPY PARA LA TABLA DE CONTENIDOS (DESKTOP SIDEBAR)
+       * ------------------------------------------------------------------- */
+      const sections = document.querySelectorAll('main > section[id]');
+      const tocLinks = document.querySelectorAll('#toc-nav .toc-link');
+
+      if ('IntersectionObserver' in window && sections.length > 0 && tocLinks.length > 0) {
+        const sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const activeId = entry.target.getAttribute('id');
+              tocLinks.forEach(function (link) {
+                const isMatch = link.getAttribute('href') === '#' + activeId;
+                link.classList.toggle('active', isMatch);
+              });
+            }
+          });
+        }, { root: null, rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+
+        sections.forEach(function (sec) {
+          sectionObserver.observe(sec);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 4. FILTRO INTERACTIVO DE DESAFÍOS Y FACTORES DE ÉXITO (CAP. IV)
+       * ------------------------------------------------------------------- */
+      const challengeFilterBtns = document.querySelectorAll('.challenge-filter-btn');
+      const challengeRows = document.querySelectorAll('.challenge-row');
+
+      challengeFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const selected = btn.getAttribute('data-filter');
+
+          challengeFilterBtns.forEach(function (b) {
+            b.classList.remove('bg-indigo-600', 'text-white');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+          btn.classList.add('bg-indigo-600', 'text-white');
+
+          challengeRows.forEach(function (row) {
+            const stage = row.getAttribute('data-stage');
+            row.classList.toggle('hidden', selected !== 'all' && stage !== selected);
+          });
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 5. EXPLORADOR INTERACTIVO DE LAS 7 FASES (CAPÍTULO VI)
+       * ------------------------------------------------------------------- */
+      const phasesData = {
+        1: {
+          tag: 'Fase 1 de 7',
+          title: '¿Cuáles son los motivos?',
+          objective: 'Comprender el contexto y los desencadenantes, y obtener el compromiso de la dirección para actuar.',
+          mc: 'Reconocer la necesidad de actuar; identificar puntos débiles y definir el contexto de la iniciativa.',
+          hc: 'Establecer el deseo de cambiar y generar sentido de urgencia entre los líderes.',
+          gp: 'Iniciar el programa, asignar un patrocinador y elaborar el esquema del caso de negocio.',
+          inputs: 'Estrategia y planes de negocio y de TI, informes de auditoría, incidentes y regulaciones.',
+          outputs: 'Mandato del programa, roles iniciales y caso de negocio preliminar.'
+        },
+        2: {
+          tag: 'Fase 2 de 7',
+          title: '¿Dónde estamos ahora?',
+          objective: 'Entender los objetivos empresariales, cómo la I&T debe aportar valor y cuál es la capacidad actual de los procesos seleccionados.',
+          mc: 'Priorizar metas empresariales, metas de alineamiento y objetivos de gobierno y gestión; evaluar la capacidad actual.',
+          hc: 'Formar el equipo de implementación y valorar la capacidad de la organización para cambiar.',
+          gp: 'Definir problemas y oportunidades; revisar la viabilidad y el retorno esperado.',
+          inputs: 'Caso de negocio preliminar, estrategias, perfil de riesgo y factores de diseño.',
+          outputs: 'Evaluación del estado actual, niveles de capacidad y caso de negocio evaluado.'
+        },
+        3: {
+          tag: 'Fase 3 de 7',
+          title: '¿Dónde queremos estar?',
+          objective: 'Fijar la capacidad meta y analizar las brechas para identificar soluciones.',
+          mc: 'Definir el estado objetivo y analizar brechas; distinguir logros rápidos de tareas de largo plazo.',
+          hc: 'Describir y comunicar la visión deseada a las partes interesadas.',
+          gp: 'Definir la hoja de ruta y el alcance, y refinar el caso de negocio.',
+          inputs: 'Evaluación actual, niveles de capacidad y apetito de riesgo.',
+          outputs: 'Capacidades meta, brechas, oportunidades priorizadas y plan de comunicación.'
+        },
+        4: {
+          tag: 'Fase 4 de 7',
+          title: '¿Qué se debe hacer?',
+          objective: 'Planificar soluciones factibles mediante proyectos debidamente justificados.',
+          mc: 'Diseñar y construir las mejoras; evaluar su costo, beneficio y facilidad de ejecución.',
+          hc: 'Facultar a los actores, asignar responsables e identificar logros rápidos.',
+          gp: 'Elaborar el plan del programa, los casos de negocio por proyecto y el plan de cambio.',
+          inputs: 'Brechas identificadas, oportunidades y recursos disponibles.',
+          outputs: 'Cartera de proyectos priorizada, plan del programa e indicadores.'
+        },
+        5: {
+          tag: 'Fase 5 de 7',
+          title: '¿Cómo llegamos allí?',
+          objective: 'Implementar las soluciones en las prácticas diarias y establecer medidas para monitorear la alineación y el desempeño.',
+          mc: 'Implementar las mejoras diseñadas y definir métricas operativas.',
+          hc: 'Habilitar la operación y el uso con capacitación, orientación y comunicación.',
+          gp: 'Ejecutar el plan, controlar riesgos, hitos y presupuesto, y reportar el avance.',
+          inputs: 'Plan del programa, definiciones de proyectos y plan de cambio.',
+          outputs: 'Mejoras implementadas, personal capacitado y medidas de desempeño.'
+        },
+        6: {
+          tag: 'Fase 6 de 7',
+          title: '¿Conseguimos llegar?',
+          objective: 'Trasladar de forma sostenible las prácticas mejoradas a la operación normal y verificar el logro de los beneficios.',
+          mc: 'Operar y medir; comparar valores reales con metas, investigar desviaciones y acordar correcciones.',
+          hc: 'Incorporar los nuevos enfoques en la cultura, los puestos, los incentivos y los procedimientos.',
+          gp: 'Materializar y monitorear los beneficios frente al caso de negocio.',
+          inputs: 'Mejoras implementadas, métricas operativas y beneficios esperados.',
+          outputs: 'Cuadro de resultados, acciones correctivas y beneficios verificados.'
+        },
+        7: {
+          tag: 'Fase 7 de 7',
+          title: '¿Cómo mantenemos el impulso?',
+          objective: 'Evaluar el éxito general, identificar nuevos requerimientos y reforzar la mejora continua.',
+          mc: 'Monitorear y evaluar; incorporar el monitoreo y los reportes permanentes.',
+          hc: 'Sostener el cambio y vigilar la eficacia de las actividades de habilitación.',
+          gp: 'Revisar la eficacia del programa, cerrarlo y documentar lecciones aprendidas.',
+          inputs: 'Resultados de la fase 6, retroalimentación y nuevos desencadenantes.',
+          outputs: 'Lecciones aprendidas, nuevos objetivos y entrada para el siguiente ciclo.'
+        }
+      };
+
+      const phaseBtns = document.querySelectorAll('.phase-btn');
+      const phaseTag = document.getElementById('phase-tag');
+      const phaseTitle = document.getElementById('phase-title');
+      const phaseObjective = document.getElementById('phase-objective');
+      const phaseMc = document.getElementById('phase-mc');
+      const phaseHc = document.getElementById('phase-hc');
+      const phaseGp = document.getElementById('phase-gp');
+      const phaseInputs = document.getElementById('phase-inputs');
+      const phaseOutputs = document.getElementById('phase-outputs');
+
+      phaseBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const num = btn.getAttribute('data-phase');
+          const data = phasesData[num];
+          if (!data) return;
+
+          phaseBtns.forEach(function (b) {
+            b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+          btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+
+          if (phaseTag) phaseTag.textContent = data.tag;
+          if (phaseTitle) phaseTitle.textContent = data.title;
+          if (phaseObjective) phaseObjective.innerHTML = '<strong>Objetivo:</strong> ' + data.objective;
+          if (phaseMc) phaseMc.textContent = data.mc;
+          if (phaseHc) phaseHc.textContent = data.hc;
+          if (phaseGp) phaseGp.textContent = data.gp;
+          if (phaseInputs) phaseInputs.textContent = data.inputs;
+          if (phaseOutputs) phaseOutputs.textContent = data.outputs;
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 6. PESTAÑAS MATRIZ RACI vs. MATRIZ DE DECISIONES (APÉNDICE A)
+       * ------------------------------------------------------------------- */
+      const matrixTabBtns = document.querySelectorAll('.matrix-tab-btn');
+      const matrixRaci = document.getElementById('matrix-raci');
+      const matrixDecision = document.getElementById('matrix-decision');
+
+      matrixTabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-matrix');
+
+          matrixTabBtns.forEach(function (b) {
+            b.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+            b.classList.add('text-slate-600');
+          });
+          btn.classList.remove('text-slate-600');
+          btn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+
+          if (matrixRaci && matrixDecision) {
+            matrixRaci.classList.toggle('hidden', target !== 'raci');
+            matrixDecision.classList.toggle('hidden', target !== 'decision');
+          }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 7. DESCARGA DE MATERIAL DE ESTUDIO E IMPRESIÓN + TOAST
+       * ------------------------------------------------------------------- */
+      let toastTimeout = null;
+      const toastEl = document.getElementById('toast-notification');
+      const toastMsgEl = document.getElementById('toast-message');
+
+      function showToast(message) {
+        if (!toastEl || !toastMsgEl) return;
+        toastMsgEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'pointer-events-none');
+        toastEl.classList.add('opacity-100');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          toastEl.classList.add('opacity-0', 'pointer-events-none');
+          toastEl.classList.remove('opacity-100');
+        }, 3000);
+      }
+
+      function downloadStudySummary() {
+        try {
+          const content = [
+            'UNIVERSIDAD NACIONAL JOSÉ FAUSTINO SÁNCHEZ CARRIÓN',
+            'Facultad de Ingeniería Industrial, Sistemas e Informática',
+            'Curso: INFORMATION TECHNOLOGY AUDIT — Grupo 06 (2026)',
+            'Docente: Costilla Retuerto Fernando Sosimo',
+            '================================================================',
+            'RESUMEN DE ESTUDIO: GUÍA DE IMPLEMENTACIÓN COBIT® 2019',
+            '================================================================',
+            '',
+            'AUTORES (GRUPO 06):',
+            '- ALVARADO POZO, GENESIS',
+            '- CARLOS SUSANIBAR, BRAYAN',
+            '- CHANGANA SOSA, LIZBET',
+            '- DIAZ HUACHO, ANGIE',
+            '- TAHUA CASTILLO, CRISTHIAN',
+            '',
+            '1. PROPÓSITO DE LA GUÍA:',
+            'Orientar la puesta en marcha y optimización de un sistema de Gobierno',
+            'Empresarial de Información y Tecnología (EGIT) mediante un ciclo de',
+            'mejora continua de 7 fases sostenido por 3 anillos: Gestión del Programa,',
+            'Habilitación del Cambio y Mejora Continua.',
+            '',
+            '2. RESULTADOS DEL EGIT:',
+            '- Realización de beneficios',
+            '- Optimización del riesgo',
+            '- Optimización de recursos',
+            '',
+            '3. LAS 7 FASES DEL CICLO DE VIDA (ITERACIONES <= 6 MESES):',
+            '1. ¿Cuáles son los motivos?',
+            '2. ¿Dónde estamos ahora?',
+            '3. ¿Dónde queremos estar?',
+            '4. ¿Qué se debe hacer?',
+            '5. ¿Cómo llegamos allí?',
+            '6. ¿Conseguimos llegar?',
+            '7. ¿Cómo mantenemos el impulso?',
+            '',
+            '4. HABILITACIÓN DEL CAMBIO:',
+            'Establecer deseo -> Formar equipo -> Comunicar visión -> Facultar actores',
+            'y logros rápidos -> Habilitar operación -> Incorporar enfoques -> Sostener.',
+            '',
+            '5. REFERENCIAS PRINCIPALES:',
+            '- ISACA (2018b). COBIT 2019 Implementation Guide.',
+            '- ISACA (2018c). COBIT 2019 Design Guide.'
+          ].join('\n');
+
+          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Resumen_Guia_Implementacion_COBIT2019_Grupo06.txt';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Resumen COBIT 2019 descargado (.txt)');
+        } catch (err) {
+          showToast('No se pudo generar el archivo de descarga.');
+        }
+      }
+
+      document.querySelectorAll('.btn-download-guide').forEach(function (btn) {
+        btn.addEventListener('click', downloadStudySummary);
+      });
+
+      document.querySelectorAll('.btn-print-page').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          window.print();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
